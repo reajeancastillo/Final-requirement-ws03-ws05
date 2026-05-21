@@ -2,6 +2,16 @@
 require_once "config.php";
 require_once "functions.php";
 
+/*
+|--------------------------------------------------------------------------
+| Auto-login using remember me cookie
+|--------------------------------------------------------------------------
+*/
+if (!isLoggedIn()) {
+    rememberMeAutoLogin($pdo);
+}
+
+
 if (isLoggedIn()) {
     redirectByRole($_SESSION['role']);
 }
@@ -38,6 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['role'] = $user['role'];
 
+                if (isset($_POST['remember_me']) && $_POST['remember_me'] === '1') {
+                    createRememberMeToken($pdo, $user['id']);
+                }
+
                 redirectByRole($user['role']);
             } else {
                 $error = "Invalid username or password.";
@@ -53,9 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Login | Simple E-Commerce</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
     <link rel="shortcut icon" type="image/png" href="assets/img/icon.png">
-
 </head>
 
 <body>
@@ -82,6 +95,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="form-group">
                     <label>Password</label>
                     <input type="password" name="password" required>
+                </div>
+
+                <div class="remember-row">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember_me" value="1">
+                        <span>Remember me</span>
+                    </label>
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-full">Login</button>

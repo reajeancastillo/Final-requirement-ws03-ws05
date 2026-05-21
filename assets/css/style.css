@@ -238,6 +238,46 @@ img {
 }
 
 /* =========================================================
+   REMEMBER ME
+========================================================= */
+
+.auth-card form {
+    text-align: left;
+}
+
+.remember-row {
+    width: 100%;
+    margin: 4px 0 18px 0;
+}
+
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-green);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    cursor: pointer;
+    accent-color: var(--primary-green);
+}
+
+.remember-me span {
+    display: inline-block;
+}
+
+/* =========================================================
    ALERTS
 ========================================================= */
 
